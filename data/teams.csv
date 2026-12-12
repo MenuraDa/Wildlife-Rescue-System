@@ -1,0 +1,7 @@
+teamId,teamName,members,animalCategories,skills,equipment,status,maxIncidents
+T01,Sky Wings Bird Rescue,Nimal Perera;Kasun Silva;Dilini Fernando,BIRD,Bird handling;Rope access,Animal carrier;Bird net;Climbing equipment;First aid kit,AVAILABLE,3
+T02,Urban Mammal Response,Ruwan Jayasinghe;Sachini Wijesekara,MAMMAL,Mammal handling;Traffic control,Animal carrier;Catch pole;Thermal gloves;First aid kit,AVAILABLE,2
+T03,Reptile Safe Unit,Tharindu Bandara;Ishara Kumari,REPTILE,Reptile handling;Traffic control,Snake tongs;Snake bag;Animal carrier,AVAILABLE,2
+T04,Aqua Rescue Team,Chamara Rathnayake;Nadeesha Perera;Ashan Dias,BIRD;REPTILE;MAMMAL,Water rescue;Bird handling;Reptile handling;Mammal handling,Boat;Life jacket;Animal carrier;Bird net,AVAILABLE,2
+T05,Heights Response Crew,Pradeep Kumara;Hasini Gamage,BIRD;MAMMAL,Rope access;Bird handling;Mammal handling,Climbing equipment;Ladder;Animal carrier;Safety harness,AVAILABLE,1
+T06,Night Shift Team,Lahiru Senanayake;Malsha Herath,REPTILE;MAMMAL,Reptile handling;Mammal handling;Traffic control,Animal carrier;Snake tongs;Catch pole,UNAVAILABLE,2

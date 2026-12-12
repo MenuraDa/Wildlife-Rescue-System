@@ -1,0 +1,7 @@
+animalType,species,condition,location,locationRisk,numberOfAnimals,immediateDanger,specialRequirements,reporterName,reporterPhone,reporterEmail
+BIRD,Kingfisher,INJURED,Galle Face Green,OPEN_AREA,1,NO,Animal carrier,Hiruni Perera,0771112233,hiruni@gmail.com
+MAMMAL,Squirrels,DISPLACED,Moratuwa University gate,ROAD_OR_TRAFFIC,3,NO,,Kavindu Silva,0772223344,
+REPTILE,Cobra,TRAPPED,House garden Kalubowila,INSIDE_BUILDING,1,YES,Snake tongs;Snake bag,Nirosha Fernando,0773334455,
+FISH,Goldfish,TRAPPED,Pond at Kottawa,WATER,5,NO,,Test User,0774445566,
+BIRD,Crow,ABANDONED,,OPEN_AREA,1,NO,,Missing Location,0775556677,
+MAMMAL,Cat,TRAPPED,Tree near Mount Lavinia station,HEIGHT,1,YES,Ladder;Animal carrier,Pasindu Rajapaksha,0776667788,

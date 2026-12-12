@@ -1,0 +1,8 @@
+incidentId,animalType,species,condition,location,locationRisk,numberOfAnimals,immediateDanger,specialRequirements,reporterName,reporterPhone,reporterEmail,priorityScore,priorityLevel,status,assignedTeamId,assignedBy,reportedAt
+INC-0001,BIRD,Owl,INJURED,Beira Lake walkway Colombo 02,WATER,1,YES,Bird net,Saman Perera,0771234567,saman@gmail.com,82,CRITICAL,COMPLETED,T04,Kamala Silva,2026-11-28 08:15
+INC-0002,MAMMAL,Stray puppies,ABANDONED,Panadura town bus stand,ROAD_OR_TRAFFIC,4,NO,Animal carrier,Nadeesha Fernando,0712345678,,51,HIGH,COMPLETED,T02,Kamala Silva,2026-11-29 10:40
+INC-0003,REPTILE,Python,TRAPPED,Storm drain Dehiwala Station Road,ROAD_OR_TRAFFIC,1,YES,Snake tongs,Ravi Kumar,0763456789,ravi.k@yahoo.com,79,CRITICAL,ASSIGNED,T03,Kamala Silva,2026-12-08 14:05
+INC-0004,BIRD,Pigeon,TRAPPED,Rooftop of Majestic City car park,HEIGHT,2,NO,Climbing equipment,Dilan Jayawardena,0754567890,,48,MEDIUM,IN_PROGRESS,T01,Kamala Silva,2026-12-09 09:20
+INC-0005,MAMMAL,Monkey,INJURED,Bambalapitiya flats stairway,INSIDE_BUILDING,1,YES,Animal carrier;Thermal gloves,Fathima Rizwan,0725678901,fathima.r@gmail.com,72,CRITICAL,PENDING_ASSIGNMENT,,,2026-12-10 07:45
+INC-0006,REPTILE,Monitor lizard,DISPLACED,Viharamahadevi Park,OPEN_AREA,1,NO,,Anura Wickrama,0786789012,,17,LOW,PENDING_ASSIGNMENT,,,2026-12-10 08:30
+INC-0007,MAMMAL,Cow,TRAPPED,Canal near Wellawatte market,WATER,1,YES,Boat;Life jacket,Shanika De Silva,0707890123,,77,CRITICAL,PENDING_ASSIGNMENT,,,2026-12-10 09:10
