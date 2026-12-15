@@ -16,15 +16,14 @@ import java.util.Scanner;
 
 // Program entry point
 public class Main {
+    private static final String COORDINATOR_PASSWORD = "1234";
 
     public static void main(String[] args) {
         FileManager fileManager = new FileManager("data", "reports");
         IncidentManager manager = new IncidentManager(fileManager);
         InputHelper input = new InputHelper(new Scanner(System.in));
 
-        System.out.println("==================================================");
         System.out.println("   URBAN WILDLIFE RESCUE COORDINATION SYSTEM");
-        System.out.println("==================================================");
         loadData(manager);
 
         boolean running = true;
@@ -73,10 +72,12 @@ public class Main {
     }
 
     private static void coordinatorLogin(IncidentManager manager, InputHelper input) {
-        String staffId = input.readText("Staff ID: ", true).toUpperCase();
-        String name = input.readText("Your name: ", true);
-        String phone = input.readPhone("Your phone: ");
-        new CoordinatorMenu(manager, input, new RescueCoordinator(staffId, name, phone)).run();
+        String password = input.readLine("Password: ");
+        if (!COORDINATOR_PASSWORD.equals(password)) {
+            System.out.println("  ! Incorrect password.");
+            return;
+        }
+        new CoordinatorMenu(manager, input, new RescueCoordinator("C001", "Rescue Coordinator", "0112345678")).run();
     }
 
     private static void teamLogin(IncidentManager manager, InputHelper input) {
