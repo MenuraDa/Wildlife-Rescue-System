@@ -3,10 +3,15 @@ package wildliferescue.ui;
 import wildliferescue.exception.MissingEquipmentException;
 import wildliferescue.exception.RescueSystemException;
 import wildliferescue.exception.TeamUnavailableException;
+import wildliferescue.model.Animal;
 import wildliferescue.model.AnimalCategory;
+import wildliferescue.model.Bird;
 import wildliferescue.model.Equipment;
 import wildliferescue.model.IncidentStatus;
+import wildliferescue.model.LocationRisk;
+import wildliferescue.model.Mammal;
 import wildliferescue.model.Reporter;
+import wildliferescue.model.Reptile;
 import wildliferescue.model.RescueCoordinator;
 import wildliferescue.model.RescueIncident;
 import wildliferescue.model.RescueTeam;
@@ -187,18 +192,65 @@ public class CoordinatorMenu extends Menu {
                 System.out.println("  ! Select at least one animal category.");
             }
         }
-        System.out.println("Skills used by the system: Bird handling, Reptile handling, Mammal handling,"
-                + " Water rescue, Rope access, Traffic control");
-        input.readList("Rescue skills, separated by '/': ").forEach(team::addSkill);
-        for (String e : input.readList("Equipment, separated by '/': ")) {
-            team.addEquipment(new Equipment(e));
+        // skills and equipment are chosen from numbered lists
+        chooseSkills(team).forEach(team::addSkill);
+
+        List<String> equipment = input.readChoices("Equipment this team has:", new ArrayList<>(knownEquipment()));
+        for (String extra : input.readList("Other equipment not in the list, separated by '/' (Enter for none): ")) {
+            if (equipment.stream().noneMatch(e -> e.equalsIgnoreCase(extra))) {
+                equipment.add(extra);
+            }
         }
+        equipment.forEach(e -> team.addEquipment(new Equipment(e)));
         try {
             manager.registerTeam(team);
             System.out.println("  Team " + teamId + " registered.");
         } catch (RescueSystemException e) {
             System.out.println("  ! " + e.getMessage());
         }
+    }
+
+    // at least one skill; warns if a handled animal has no handling skill
+    private List<String> chooseSkills(RescueTeam team) {
+        while (true) {
+            List<String> skills = input.readChoices("Rescue skills of this team:", systemSkills());
+            if (skills.isEmpty()) {
+                System.out.println("  ! Select at least one skill.");
+                continue;
+            }
+            List<String> missing = new ArrayList<>();
+            for (Animal animal : sampleAnimals()) {
+                if (team.canHandle(animal.getCategory()) && !skills.contains(animal.getRequiredSkill())) {
+                    missing.add(animal.getRequiredSkill());
+                }
+            }
+            if (missing.isEmpty()) {
+                return skills;
+            }
+            System.out.println("  Warning: this team will not be matched to some animals it handles,"
+                    + " because it is missing " + missing + ".");
+            if (!input.readYesNo("Choose the skills again?")) {
+                return skills;
+            }
+        }
+    }
+
+    // skills the system uses: one per animal type + location skills
+    private List<String> systemSkills() {
+        List<String> skills = new ArrayList<>();
+        for (Animal animal : sampleAnimals()) {
+            skills.add(animal.getRequiredSkill());
+        }
+        for (LocationRisk risk : LocationRisk.values()) {
+            if (risk.getRequiredSkill() != null && !skills.contains(risk.getRequiredSkill())) {
+                skills.add(risk.getRequiredSkill());
+            }
+        }
+        return skills;
+    }
+
+    private List<Animal> sampleAnimals() {
+        return List.of(new Bird(""), new Reptile(""), new Mammal(""));
     }
 
     private void viewTeams() {

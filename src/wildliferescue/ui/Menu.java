@@ -101,7 +101,7 @@ public abstract class Menu {
         }
     }
 
-    private Set<String> knownEquipment() {
+    protected Set<String> knownEquipment() {
         Set<String> names = new TreeSet<>();
         for (RescueTeam t : manager.getAllTeams()) {
             t.getEquipmentList().forEach(e -> names.add(e.getName()));
