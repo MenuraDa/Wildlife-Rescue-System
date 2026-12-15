@@ -20,8 +20,6 @@ public abstract class Animal {
 
     public abstract String getRequiredSkill();
 
-    public abstract String getHandlingAdvice();
-
     @Override
     public String toString() {
         return getCategory() + " (" + species + ")";

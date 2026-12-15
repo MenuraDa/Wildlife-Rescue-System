@@ -15,9 +15,4 @@ public class Reptile extends Animal {
     public String getRequiredSkill() {
         return "Reptile handling";
     }
-
-    @Override
-    public String getHandlingAdvice() {
-        return "Keep a safe distance. Use snake tongs or a hook if needed.";
-    }
 }

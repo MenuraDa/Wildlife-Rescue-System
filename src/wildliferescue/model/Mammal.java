@@ -15,9 +15,4 @@ public class Mammal extends Animal {
     public String getRequiredSkill() {
         return "Mammal handling";
     }
-
-    @Override
-    public String getHandlingAdvice() {
-        return "Use gloves and a carrier. Watch for bites and scratches.";
-    }
 }

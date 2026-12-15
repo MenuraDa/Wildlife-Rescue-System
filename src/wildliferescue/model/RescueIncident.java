@@ -201,7 +201,6 @@ public class RescueIncident implements CsvConvertible, Comparable<RescueIncident
         sb.append("Immediate danger  : ").append(immediateDanger ? "Yes" : "No").append('\n');
         sb.append("Special needs     : ").append(specialRequirements.isEmpty() ? "None" : specialRequirements).append('\n');
         sb.append("Required skills   : ").append(getRequiredSkills()).append('\n');
-        sb.append("Handling advice   : ").append(animal.getHandlingAdvice()).append('\n');
         sb.append("Priority          : ").append(priorityLevel).append(" (score ").append(priorityScore).append("/100)\n");
         sb.append("Status            : ").append(status).append('\n');
         sb.append("Assigned team     : ").append(assignedTeam == null ? "None" : assignedTeam.getTeamId()
