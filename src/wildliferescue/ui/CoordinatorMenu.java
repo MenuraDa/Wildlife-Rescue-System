@@ -176,9 +176,15 @@ public class CoordinatorMenu extends Menu {
         members.forEach(team::addMember);
 
         System.out.println("Animal categories this team can handle:");
-        for (AnimalCategory c : AnimalCategory.values()) {
-            if (input.readYesNo("  " + c + "?")) {
-                team.addAnimalCategory(c);
+        // ask again until at least one category is chosen
+        while (team.getAnimalCategories().isEmpty()) {
+            for (AnimalCategory c : AnimalCategory.values()) {
+                if (input.readYesNo("  " + c + "?")) {
+                    team.addAnimalCategory(c);
+                }
+            }
+            if (team.getAnimalCategories().isEmpty()) {
+                System.out.println("  ! Select at least one animal category.");
             }
         }
         System.out.println("Skills used by the system: Bird handling, Reptile handling, Mammal handling,"
