@@ -36,9 +36,7 @@ public abstract class Menu {
         boolean running = true;
         while (running) {
             System.out.println();
-            System.out.println("==================================================");
             System.out.println("  " + getTitle());
-            System.out.println("==================================================");
             String[] options = getOptions();
             for (int i = 0; i < options.length; i++) {
                 System.out.printf("  %2d. %s%n", i + 1, options[i]);
@@ -77,7 +75,6 @@ public abstract class Menu {
             System.out.println("  Your incident ID : " + incident.getIncidentId());
             System.out.println("  Priority         : " + incident.getPriorityLevel()
                     + " (score " + incident.getPriorityScore() + "/100)");
-            System.out.println("  Handling advice  : " + incident.getAnimal().getHandlingAdvice());
             return incident;
         } catch (RescueSystemException e) {
             System.out.println("  ! Could not report the incident: " + e.getMessage());
@@ -129,7 +126,6 @@ public abstract class Menu {
     protected void printIncidentTable(List<RescueIncident> list) {
         System.out.println(String.format("%-9s %-9s %-3s %-8s %-10s %-24s %-19s %s",
                 "ID", "PRIORITY", "SC", "ANIMAL", "CONDITION", "LOCATION", "STATUS", "TEAM"));
-        System.out.println("-".repeat(98));
         if (list.isEmpty()) {
             System.out.println("  (no incidents)");
         }
