@@ -93,6 +93,45 @@ public class InputHelper {
         }
     }
 
+    // Numbered multi-choice; Enter skips
+    public List<String> readChoices(String title, List<String> options) {
+        List<String> chosen = new ArrayList<>();
+        if (options.isEmpty()) {
+            return chosen;
+        }
+        System.out.println(title);
+        for (int i = 0; i < options.size(); i++) {
+            System.out.printf("   %d. %s%n", i + 1, options.get(i));
+        }
+        while (true) {
+            String text = readLine("  Numbers separated by '/' (e.g. 1/3), or Enter to skip: ");
+            if (text.isEmpty()) {
+                return chosen;
+            }
+            chosen.clear();
+            boolean ok = true;
+            for (String part : text.split("/")) {
+                try {
+                    int n = Integer.parseInt(part.trim());
+                    if (n < 1 || n > options.size()) {
+                        ok = false;
+                        break;
+                    }
+                    if (!chosen.contains(options.get(n - 1))) {
+                        chosen.add(options.get(n - 1));
+                    }
+                } catch (NumberFormatException e) {
+                    ok = false;
+                    break;
+                }
+            }
+            if (ok) {
+                return chosen;
+            }
+            System.out.println("  ! Enter numbers from 1 to " + options.size() + ", separated by '/'.");
+        }
+    }
+
     // Items separated by '/'
     public List<String> readList(String prompt) {
         while (true) {

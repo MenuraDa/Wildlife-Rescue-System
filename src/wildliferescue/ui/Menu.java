@@ -12,6 +12,7 @@ import wildliferescue.model.RescueTeam;
 import wildliferescue.service.IncidentManager;
 import wildliferescue.service.Validator;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
@@ -61,12 +62,8 @@ public abstract class Menu {
         LocationRisk risk = input.readEnum("Type of location (environmental risk):", LocationRisk.values());
         int count = input.readInt("Number of animals involved (1-100): ", 1, 100);
         boolean danger = input.readYesNo("Is the animal in immediate danger?");
-        Set<String> known = knownEquipment();
-        if (!known.isEmpty()) {
-            System.out.println("Equipment our teams have: " + known);
-        }
-        List<String> needs = input.readList(
-                "Special requirements, separated by '/' (Enter for none): ");
+        // choose by number; Enter = no equipment
+        List<String> needs = input.readChoices("Special equipment needed:", new ArrayList<>(knownEquipment()));
 
         try {
             RescueIncident incident = manager.reportIncident(category, species, condition, location,
