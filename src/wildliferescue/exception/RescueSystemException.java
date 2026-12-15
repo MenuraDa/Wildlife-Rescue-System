@@ -1,3 +1,4 @@
+// Name: Menura Panditharathna | RGU ID: 2522800
 package wildliferescue.exception;
 
 // Parent of all custom exceptions

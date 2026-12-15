@@ -1,3 +1,4 @@
+// Name: Menura Panditharathna | RGU ID: 2522800
 package wildliferescue.model;
 
 // Location risk and its priority points
